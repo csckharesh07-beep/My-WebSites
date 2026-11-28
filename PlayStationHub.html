@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayStationHub — Pro Master Edition (2026)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: #0e1422;
+      --card-2: #162035;
+      --border: #233352;
+      --primary: #3b82f6;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 50px; }
+
+    /* Navbar */
+    header {
+      background: rgba(14, 20, 34, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+    .brand span { color: var(--text); }
+    .nav-logo { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); background: var(--card-2); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    button, .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-accent { background: var(--accent); color: #06121e; }
+    .btn-success { background: var(--success); color: #052e16; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #1f1300; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #090d16 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .hero-brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    .hero-logo { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); background: var(--card-2); }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 2px; }
+    .creator-credit { font-size: 0.95rem; font-weight: 700; color: var(--accent); letter-spacing: 0.4px; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 650px; font-size: 1.05rem; }
+    .badge-live {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid var(--danger);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .contact-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+    .contact-pill div { margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .contact-pill div:last-child { margin-bottom: 0; }
+    .icon-phone { color: #25D366; }
+    .icon-loc { color: #f87171; }
+    .icon-bolt { color: var(--warning); }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .stat-card {
+      background: linear-gradient(145deg, var(--card) 0%, var(--card-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .stat-label { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 2rem; font-weight: 800; margin-top: 6px; color: var(--accent); }
+    .stat-sub { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+    .monitor-card { border-left: 6px solid var(--success); }
+    .monitor-card.busy { border-left-color: var(--danger); }
+    .status-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .status-free { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .status-busy { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+    .price-row:last-child { border-bottom: none; }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    input, select, textarea {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    /* Admin / Staff Dashboard */
+    .hidden { display: none !important; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab-btn { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
+    .tab-btn.active { background: var(--accent); color: #05131f; border-color: var(--accent); }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 14px; font-size: 0.95rem; }
+    th { background: var(--card-2); color: var(--muted); font-weight: 600; text-align: left; padding: 14px; border-bottom: 2px solid var(--border); }
+    td { padding: 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+    .footer-brand { display: inline-flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 6px; }
+    .footer-logo { width: 24px; height: 24px; object-fit: cover; border-radius: 50%; border: 1px solid var(--accent); }
+    .footer-credit { color: var(--accent); font-weight: 600; margin-top: 4px; }
+
+    .snack-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="PlayStationHub Logo" class="nav-logo" />
+      <span>🎮 <span id="navSiteName">PlayStationHub</span></span>
+    </div>
+    <div class="nav-actions">
+      <span id="loggedUserBadge" class="status-tag status-free hidden"></span>
+      <button id="toggleViewBtn" class="btn-primary" onclick="openLoginModal()">Staff / Owner Login</button>
+      <button id="logoutBtn" class="btn-danger hidden" onclick="logoutStaff()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER PUBLIC VIEW ==================== -->
+  <main id="publicView" class="container">
+    <section class="hero">
+      <div>
+        <div class="badge-live">🔥 GTA VI (GTA 6) — NOW LIVE!</div>
+        <div class="hero-brand-row">
+          <img src="logo.png" alt="PlayStationHub Logo" class="hero-logo" />
+          <h1 id="heroSiteName">PlayStationHub</h1>
+        </div>
+        <div class="creator-credit">Made By Rajasthani Angrez • 2026</div>
+        <p>Next-Gen PS5 Gaming Zone, Tournaments, Half-Hour & 1-Hour Slots, aur Advance Pre-Booking. Apna slot pehle confirm karein aur waiting se bachein!</p>
+      </div>
+      <div class="contact-pill">
+        <div><i class="fa-brands fa-whatsapp icon-phone"></i> <strong>Call / WhatsApp:</strong> <span id="displayPhone">+91 98765 43210</span></div>
+        <div><i class="fa-solid fa-location-dot icon-loc"></i> <strong>Address:</strong> <span id="displayAddress">Didwana, Rajasthan</span></div>
+        <div><i class="fa-solid fa-bolt icon-bolt"></i> <strong>Status:</strong> Live Monitor Slots Available</div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <span>🖥️ Live Monitor Status (Game Slots)</span>
+    </div>
+    <div id="publicMonitorsGrid" class="grid-2"></div>
+
+    <div class="section-title">
+      <span>🕹️ Games Library & Hourly Rates</span>
+    </div>
+    <div id="publicGamesGrid" class="grid-3"></div>
+
+    <div class="section-title">
+      <span>📅 Pre-Booking Dates (Advance Slot Booking)</span>
+    </div>
+    <div class="card">
+      <form id="preBookingForm" onsubmit="submitPreBooking(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Player Name *</label>
+            <input type="text" id="pbName" placeholder="Enter Your Name" required />
+          </div>
+          <div class="form-group">
+            <label>Mobile / WhatsApp No. *</label>
+            <input type="tel" id="pbPhone" placeholder="Enter Your Contact No." required />
+          </div>
+          <div class="form-group">
+            <label>Pre-Booking Date *</label>
+            <input type="date" id="pbDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time Slot *</label>
+            <input type="time" id="pbTime" required />
+          </div>
+          <div class="form-group">
+            <label>Select Monitor *</label>
+            <select id="pbMonitor" required></select>
+          </div>
+          <div class="form-group">
+            <label>Select Game *</label>
+            <select id="pbGame" onchange="updatePreBookingPrice()" required></select>
+          </div>
+          <div class="form-group">
+            <label>Timing Duration *</label>
+            <select id="pbDuration" onchange="updatePreBookingPrice()"></select>
+          </div>
+          <div class="form-group">
+            <label>Controllers / Players</label>
+            <select id="pbPlayers" onchange="updatePreBookingPrice()">
+              <option value="1">1 Player (Single Controller)</option>
+              <option value="2">2 Players (2 Controllers)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--accent);">
+            Estimated Price: ₹<span id="pbEstimatedPrice">0</span>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="submit" class="btn-success">✅ Confirm Pre-Booking</button>
+            <button type="button" class="btn-outline" onclick="sendWhatsAppBooking()"><i class="fa-brands fa-whatsapp icon-phone"></i> Send on WhatsApp</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ==================== STAFF / OWNER DASHBOARD ==================== -->
+  <section id="adminView" class="container hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+      <h2>🛠️ PlayStationHub — Master Admin & Staff Control</h2>
+      <button class="btn-outline" onclick="showPublicView()">← Back to Customer Website</button>
+    </div>
+
+    <!-- LIVE STATS SUMMARY -->
+    <div class="grid-4" style="margin-bottom: 24px;">
+      <div class="stat-card">
+        <div class="stat-label">💰 Today's Total Income</div>
+        <div class="stat-value" style="color: var(--success);">₹<span id="statTodayIncome">0</span></div>
+        <div class="stat-sub" id="statCashUpiSplit">Cash: ₹0 • UPI: ₹0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">👥 Aaj Kitne Log Aaye</div>
+        <div class="stat-value"><span id="statTodayCustomers">0</span></div>
+        <div class="stat-sub" id="statTodaySessions">0 Completed Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">🎮 Most Played Game (Today)</div>
+        <div class="stat-value" style="font-size: 1.4rem; color: var(--warning);" id="statTopGame">—</div>
+        <div class="stat-sub" id="statTopGameCount">0 sessions today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">📅 Pending Pre-Bookings</div>
+        <div class="stat-value" style="color: var(--primary);" id="statPendingBookings">0</div>
+        <div class="stat-sub">Advance slots scheduled</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tabMonitors', this)">🖥️ Monitor Live Control</button>
+      <button class="tab-btn" onclick="switchTab('tabIncomeReport', this)">📊 Daily Income & Players Log</button>
+      <button class="tab-btn" onclick="switchTab('tabPreBookings', this)">📅 Pre-Booking Schedule</button>
+      <button class="tab-btn" onclick="switchTab('tabGames', this)">🎮 Games, Time & Price Manager</button>
+      <button class="tab-btn" onclick="switchTab('tabSnacks', this)">🥤 Snacks & Drinks Canteen</button>
+      <button class="tab-btn owner-only" onclick="switchTab('tabEmployees', this)">👥 Staff Management</button>
+      <button class="tab-btn owner-only" onclick="switchTab('tabSettings', this)">⚙️ Shop Settings & Monitors</button>
+    </div>
+
+    <!-- TAB 1: MONITORS LIVE CONTROL -->
+    <div id="tabMonitors" class="tab-content">
+      <div id="adminMonitorsGrid" class="grid-2"></div>
+    </div>
+
+    <!-- TAB 2: DAILY INCOME & PLAYERS LOG -->
+    <div id="tabIncomeReport" class="tab-content hidden">
+      <div class="card" style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <div>
+            <h3>📊 Date-Wise Income & Players History</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">Dekhein kis date ko kitne log aaye, kisne konsa game khela aur kitni income hui.</p>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <label for="reportDateFilter">Select Date:</label>
+            <input type="date" id="reportDateFilter" onchange="renderHistory()" />
+            <button class="btn-outline btn-sm" onclick="showAllDatesHistory()">Show All Dates</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 20px;">
+          <div class="stat-card">
+            <div class="stat-label">Selected Date Income</div>
+            <div class="stat-value" style="color: var(--success);">₹<span id="filteredIncome">0</span></div>
+            <div class="stat-sub" id="filteredCashUpi">Cash: ₹0 • UPI: ₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Customers (Players)</div>
+            <div class="stat-value"><span id="filteredPlayersCount">0</span></div>
+            <div class="stat-sub" id="filteredSessionsCount">0 Gaming Sessions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Game-Wise Breakdown</div>
+            <div id="gameBreakdownBox" style="font-size: 0.9rem; margin-top: 6px; color: var(--text);">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <h3 style="margin-bottom: 10px;">📜 Kisne Konsa Game Khela (Detailed Log)</h3>
+          <button class="btn-warning btn-sm" onclick="sendDailyShiftReportWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Send Daily Shift Report to WhatsApp</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Customer Name</th>
+              <th>Monitor</th>
+              <th>Game Played</th>
+              <th>Players & Timing</th>
+              <th>Canteen Add-on</th>
+              <th>Final Amount & Mode</th>
+              <th>Staff</th>
+            </tr>
+          </thead>
+          <tbody id="sessionHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: PRE-BOOKINGS LIST -->
+    <div id="tabPreBookings" class="tab-content hidden">
+      <div class="card" style="overflow-x: auto;">
+        <h3 style="margin-bottom: 10px;">Advance Pre-Booking Requests</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Customer</th>
+              <th>Monitor</th>
+              <th>Game & Duration</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="preBookingsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: GAMES, TIME SLOTS & MANUAL PRICING -->
+    <div id="tabGames" class="tab-content hidden">
+      <div class="card" style="margin-bottom: 24px;">
+        <h3 style="margin-bottom: 14px;">➕ Add New Game (Manually)</h3>
+        <form onsubmit="addNewGame(event)" class="form-grid">
+          <div class="form-group">
+            <label>Game Name *</label>
+            <input type="text" id="newGameName" placeholder="e.g. GTA VI, Tekken 8" required />
+          </div>
+          <div class="form-group">
+            <label>Half Hour Price (1P) ₹ *</label>
+            <input type="number" id="newGameHalf1P" placeholder="e.g. 50" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>1 Hour Price (1P) ₹ *</label>
+            <input type="number" id="newGameHour1P" placeholder="e.g. 100" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>1 Hour Price (2P) ₹ *</label>
+            <input type="number" id="newGameHour2P" placeholder="e.g. 150" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Pre-Booking Offer (1 Hr) ₹ *</label>
+            <input type="number" id="newGamePrePrice" placeholder="e.g. 150" min="0" required />
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="submit" class="btn-primary">Add Game</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="overflow-x: auto; margin-bottom: 24px;">
+        <h3 style="margin-bottom: 10px;">Manage Games & Edit Prices Manually</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Game</th>
+              <th>Half Hr (1P)</th>
+              <th>1 Hr (1P)</th>
+              <th>1 Hr (2P)</th>
+              <th>Pre-Book (1Hr)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminGamesTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 14px;">⏱️ Time Slots & Extra Controller Charges (Manual)</h3>
+        <div class="form-grid" style="margin-bottom: 18px;">
+          <div class="form-group">
+            <label>Slot Label (e.g. 90 Mins / 1.5 Hr)</label>
+            <input type="text" id="newSlotLabel" placeholder="e.g. 1.5 Hours (90 Mins)" />
+          </div>
+          <div class="form-group">
+            <label>Minutes (e.g. 90)</label>
+            <input type="number" id="newSlotMins" placeholder="e.g. 90" min="5" />
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="button" class="btn-accent" onclick="addTimeSlot()">+ Add Time Slot</button>
+          </div>
+        </div>
+        <div id="timeSlotsList" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;"></div>
+
+        <div class="form-grid" style="border-top: 1px dashed var(--border); padding-top: 16px;">
+          <div class="form-group">
+            <label>Extra Controller / 2nd Player Charge (per 30 mins) ₹</label>
+            <input type="number" id="extraPlayerHalfRate" min="0" onchange="updateRateConfig()" />
+          </div>
+          <div class="form-group">
+            <label>Extend +30 Mins Charge ₹</label>
+            <input type="number" id="extend30Rate" min="0" onchange="updateRateConfig()" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: CANTEEN / SNACKS BILLING -->
+    <div id="tabSnacks" class="tab-content hidden">
+      <div class="card" style="margin-bottom: 24px;">
+        <h3 style="margin-bottom: 14px;">🥤 Add Snacks / Cold Drinks Item</h3>
+        <form onsubmit="addSnackItem(event)" class="form-grid">
+          <div class="form-group">
+            <label>Item Name *</label>
+            <input type="text" id="snackName" placeholder="e.g. Thums Up 500ml, Lays" required />
+          </div>
+          <div class="form-group">
+            <label>Selling Price (₹) *</label>
+            <input type="number" id="snackPrice" placeholder="e.g. 40" min="0" required />
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="submit" class="btn-accent">+ Add Item to Menu</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 14px;">📋 Canteen Menu & Stock</h3>
+        <div id="snacksContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: EMPLOYEES MANAGEMENT (OWNER ONLY) -->
+    <div id="tabEmployees" class="tab-content hidden">
+      <div class="card" style="margin-bottom: 24px;">
+        <h3 style="margin-bottom: 14px;">➕ Add Employee (Staff Login Access)</h3>
+        <form onsubmit="addEmployee(event)" class="form-grid">
+          <div class="form-group">
+            <label>Employee Name *</label>
+            <input type="text" id="empName" placeholder="Staff ka naam" required />
+          </div>
+          <div class="form-group">
+            <label>Role / Shift *</label>
+            <input type="text" id="empRole" placeholder="e.g. Morning Staff / Evening" required />
+          </div>
+          <div class="form-group">
+            <label>4-Digit Login PIN *</label>
+            <input type="text" id="empPin" maxlength="4" pattern="\d{4}" placeholder="e.g. 1122" required />
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="submit" class="btn-success">Add Employee</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 10px;">Active Employees List</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Login PIN</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="employeesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 7: SHOP INFO & MONITORS (OWNER ONLY) -->
+    <div id="tabSettings" class="tab-content hidden">
+      <div class="card" style="margin-bottom: 24px;">
+        <h3 style="margin-bottom: 14px;">🏪 Website Name, Contact & Address</h3>
+        <form onsubmit="saveShopSettings(event)" class="form-grid">
+          <div class="form-group">
+            <label>Website Name</label>
+            <input type="text" id="setSiteName" required />
+          </div>
+          <div class="form-group">
+            <label>Contact / WhatsApp Number</label>
+            <input type="text" id="setPhone" required />
+          </div>
+          <div class="form-group">
+            <label>Shop Address</label>
+            <input type="text" id="setAddress" required />
+          </div>
+          <div class="form-group">
+            <label>Owner Master PIN</label>
+            <input type="text" id="setOwnerPin" maxlength="4" pattern="\d{4}" required />
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="submit" class="btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 14px;">🖥️ Monitors List (Monitor 1, M2, etc.)</h3>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <input type="text" id="newMonitorName" placeholder="e.g. Monitor 3 (M3)" />
+          <button class="btn-accent" onclick="addMonitor()">+ Add Monitor</button>
+        </div>
+        <div id="settingsMonitorList" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-bottom: 8px;">🔐 Staff / Owner Login</h3>
+      <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 18px;">
+        Apna 4-digit PIN daalein (Default Owner PIN: <strong>1234</strong>)
+      </p>
+      <div class="form-group" style="margin-bottom: 18px;">
+        <label>Enter PIN</label>
+        <input type="password" id="loginPinInput" maxlength="4" placeholder="****" />
+      </div>
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button class="btn-outline" onclick="closeLoginModal()">Cancel</button>
+        <button class="btn-primary" onclick="verifyLogin()">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- END SESSION & CANTEEN ADD-ON MODAL -->
+  <div id="paymentModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="margin-bottom: 8px;">💵 Complete Session & Collect Payment</h3>
+      <p id="paymentModalSummary" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 16px;"></p>
+      
+      <div class="card" style="margin-bottom: 16px; padding: 16px; background: var(--card-2);">
+        <h4 style="margin-bottom: 10px; font-size: 1rem; color: var(--warning);">🥤 Add Snacks / Cold Drinks to Bill</h4>
+        <div id="modalSnackList" style="max-height: 150px; overflow-y: auto; margin-bottom: 12px;"></div>
+        <div style="font-size: 1.05rem; font-weight: 700; text-align: right; color: var(--text);">
+          Canteen Total: ₹<span id="modalSnackTotal">0</span>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label>Payment Mode Select Karein *</label>
+        <select id="paymentModeSelect">
+          <option value="UPI">📱 UPI / Online Scan</option>
+          <option value="Cash">💵 Cash</option>
+        </select>
+      </div>
+
+      <div style="font-size: 1.25rem; font-weight: 800; color: var(--success); margin-bottom: 20px; text-align: right;">
+        Grand Total: ₹<span id="modalGrandTotal">0</span>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button class="btn-outline" onclick="closePaymentModal()">Cancel</button>
+        <button class="btn-success" onclick="confirmEndSession()">✅ Confirm & Save Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <img src="logo.png" alt="PlayStationHub Logo" class="footer-logo" />
+      <span id="footerSiteName">PlayStationHub</span> • Didwana • Master Business Edition 🎮
+    </div>
+    <div class="footer-credit">Made By Rajasthani Angrez • 2026</div>
+  </footer>
+
+  <script>
+    // ==================== DEFAULT DATA & STORAGE ====================
+    const STORAGE_KEY = "psHubMasterData_v2";
+
+    const DEFAULT_DATA = {
+      settings: {
+        siteName: "PlayStationHub",
+        phone: "+91 98765 43210",
+        address: "PlayStationHub, Didwana, Rajasthan",
+        ownerPin: "1234"
+      },
+      rateConfig: {
+        extraPlayerHalfRate: 25,
+        extend30Rate: 30
+      },
+      timeSlots: [
+        { id: 1, label: "Half Hour (30 Mins)", minutes: 30 },
+        { id: 2, label: "1 Hour (60 Mins)", minutes: 60 },
+        { id: 3, label: "2 Hours (120 Mins)", minutes: 120 }
+      ],
+      games: [
+        { id: 1, name: "GTA VI (GTA 6)", half1P: 50, hour1P: 100, hour2P: 150, prePrice: 150 },
+        { id: 2, name: "GTA V", half1P: 50, hour1P: 100, hour2P: 80, prePrice: 100 },
+        { id: 3, name: "Tekken 8", half1P: 50, hour1P: 100, hour2P: 80, prePrice: 100 },
+        { id: 4, name: "Marvel's Spider-Man 2", half1P: 50, hour1P: 100, hour2P: 80, prePrice: 100 }
+      ],
+      monitors: [
+        { id: "M1", name: "Monitor 1 (M1)", status: "free", session: null },
+        { id: "M2", name: "Monitor 2 (M2)", status: "free", session: null }
+      ],
+      snacks: [
+        { id: 1, name: "Thums Up / Coca-Cola (500ml)", price: 40 },
+        { id: 2, name: "Lays / Kurkure (Family Pack)", price: 20 },
+        { id: 3, name: "Red Bull / Energy Drink", price: 125 }
+      ],
+      employees: [
+        { id: 1, name: "Staff 1", role: "Shop Operator", pin: "1111" }
+      ],
+      preBookings: [],
+      history: []
+    };
+
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_DATA;
+    let currentUser = null;
+    let pendingStopMonitorIdx = null;
+    let selectedSnacksMap = {}; // { snackId: count }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split("T")[0];
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderAll();
+    }
+
+    // ==================== DYNAMIC PRICE CALCULATOR ====================
+    function calculateSessionPrice(game, minutes, players, isPreBooking = false) {
+      if (!game) return 0;
+      const mins = Number(minutes) || 60;
+      const plr = Number(players) || 1;
+      const halfUnits = mins / 30;
+      const baseHourRate = isPreBooking ? Number(game.prePrice || game.hour1P) : Number(game.hour1P);
+      const half1PRate = Number(game.half1P || Math.round(baseHourRate / 2));
+      const extraHalf = Number(appData.rateConfig?.extraPlayerHalfRate ?? 25);
+
+      // Exact match for standard 60m / 120m 2P rate when available
+      if (plr === 2 && mins === 60 && !isPreBooking && Number(game.hour2P) > 0) {
+        return Number(game.hour2P);
+      }
+      if (plr === 2 && mins === 120 && !isPreBooking && Number(game.hour2P) > 0) {
+        return Number(game.hour2P) * 2;
+      }
+
+      // Base time price for 1 player
+      let baseTotal = 0;
+      if (mins === 30 && !isPreBooking) {
+        baseTotal = half1PRate;
+      } else if (mins % 60 === 0) {
+        baseTotal = baseHourRate * (mins / 60);
+      } else {
+        baseTotal = half1PRate * halfUnits;
+      }
+
+      // Extra controller charge for 2+ players
+      const extraPlayers = Math.max(0, plr - 1);
+      const extraTotal = extraPlayers * extraHalf * halfUnits;
+
+      return Math.round(baseTotal + extraTotal);
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      document.getElementById("navSiteName").textContent = appData.settings.siteName;
+      document.getElementById("heroSiteName").textContent = appData.settings.siteName;
+      document.getElementById("footerSiteName").textContent = appData.settings.siteName;
+      document.getElementById("displayPhone").textContent = appData.settings.phone;
+      document.getElementById("displayAddress").textContent = appData.settings.address;
+
+      renderPublicMonitors();
+      renderPublicGames();
+      populateBookingSelects();
+      renderAdminMonitors();
+      renderTopStats();
+      renderHistory();
+      renderPreBookingsTable();
+      renderAdminGamesTable();
+      renderTimeSlotsManager();
+      renderSnacksManager();
+      renderEmployeesTable();
+      renderSettings();
+    }
+
+    function renderPublicMonitors() {
+      const container = document.getElementById("publicMonitorsGrid");
+      container.innerHTML = appData.monitors.map(m => {
+        const isBusy = m.status === "busy" && m.session;
+        let remainingText = "Ready for Walk-in / Pre-Booking";
+        if (isBusy) {
+          const minsLeft = Math.max(0, Math.ceil((m.session.endTime - Date.now()) / 60000));
+          remainingText = `Playing: ${m.session.game} • ~${minsLeft} mins left`;
+        }
+        return `
+          <div class="card monitor-card ${isBusy ? "busy" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3>${m.name}</h3>
+              <span class="status-tag ${isBusy ? "status-busy" : "status-free"}">
+                ${isBusy ? "🔴 OCCUPIED" : "🟢 AVAILABLE"}
+              </span>
+            </div>
+            <p style="color: var(--muted); font-size:0.95rem;">${remainingText}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPublicGames() {
+      const container = document.getElementById("publicGamesGrid");
+      container.innerHTML = appData.games.map(g => `
+        <div class="card">
+          <h3 style="margin-bottom:12px; color: var(--accent);">🎮 ${g.name}</h3>
+          <div class="price-row"><span>Half Hour (1 Player):</span><strong>₹${g.half1P}</strong></div>
+          <div class="price-row"><span>1 Hour (1 Player):</span><strong>₹${g.hour1P}</strong></div>
+          <div class="price-row"><span>1 Hour (2 Players):</span><strong>₹${g.hour2P}</strong></div>
+          <div class="price-row"><span>Pre-Booking Offer (1 Hr):</span><strong style="color:var(--success);">₹${g.prePrice}</strong></div>
+        </div>
+      `).join("");
+    }
+
+    function populateBookingSelects() {
+      const monSel = document.getElementById("pbMonitor");
+      const gameSel = document.getElementById("pbGame");
+      const durSel = document.getElementById("pbDuration");
+
+      const oldMon = monSel.value;
+      const oldGame = gameSel.value;
+      const oldDur = durSel.value;
+
+      monSel.innerHTML = appData.monitors.map(m => `<option value="${m.name}">${m.name}</option>`).join("");
+      gameSel.innerHTML = appData.games.map(g => `<option value="${g.id}">${g.name}</option>`).join("");
+      durSel.innerHTML = appData.timeSlots.map(t => `<option value="${t.minutes}">${t.label}</option>`).join("");
+
+      if (oldMon && [...monSel.options].some(o => o.value === oldMon)) monSel.value = oldMon;
+      if (oldGame && [...gameSel.options].some(o => o.value === oldGame)) gameSel.value = oldGame;
+      if (oldDur && [...durSel.options].some(o => o.value === oldDur)) {
+        durSel.value = oldDur;
+      } else if (appData.timeSlots.some(t => t.minutes === 60)) {
+        durSel.value = "60";
+      }
+
+      updatePreBookingPrice();
+    }
+
+    function updatePreBookingPrice() {
+      const gameId = Number(document.getElementById("pbGame").value);
+      const duration = Number(document.getElementById("pbDuration").value);
+      const players = Number(document.getElementById("pbPlayers").value);
+      const game = appData.games.find(g => g.id === gameId) || appData.games[0];
+      if (!game) {
+        document.getElementById("pbEstimatedPrice").textContent = "0";
+        return;
+      }
+
+      const price = calculateSessionPrice(game, duration, players, true);
+      document.getElementById("pbEstimatedPrice").textContent = price;
+    }
+
+    // ==================== PRE-BOOKING ACTIONS ====================
+    function submitPreBooking(e) {
+      e.preventDefault();
+      const gameId = Number(document.getElementById("pbGame").value);
+      const game = appData.games.find(g => g.id === gameId);
+      const name = document.getElementById("pbName").value;
+      const phone = document.getElementById("pbPhone").value;
+      const date = document.getElementById("pbDate").value;
+      const time = document.getElementById("pbTime").value;
+      const monitor = document.getElementById("pbMonitor").value;
+      const duration = Number(document.getElementById("pbDuration").value);
+      const players = Number(document.getElementById("pbPlayers").value);
+      const price = calculateSessionPrice(game, duration, players, true);
+
+      const booking = {
+        id: Date.now(),
+        name,
+        phone,
+        date,
+        time,
+        monitor,
+        gameName: game ? game.name : "PS5 Game",
+        duration,
+        players,
+        price,
+        status: "Pending"
+      };
+      appData.preBookings.unshift(booking);
+      addLoyaltyPoints(phone, 10);
+      saveData();
+      e.target.reset();
+      document.getElementById("pbDate").value = getTodayISO();
+      updatePreBookingPrice();
+      alert("✅ Pre-Booking Confirmed! Aapko 10 Loyalty Points mile hain.");
+    }
+
+    function sendWhatsAppBooking() {
+      const name = document.getElementById("pbName").value || "Gamer";
+      const date = document.getElementById("pbDate").value || "Today";
+      const time = document.getElementById("pbTime").value || "Evening";
+      const monitor = document.getElementById("pbMonitor").value;
+      const gameSel = document.getElementById("pbGame");
+      const gameName = gameSel.options[gameSel.selectedIndex]?.text || "";
+      const duration = document.getElementById("pbDuration").value;
+      const price = document.getElementById("pbEstimatedPrice").textContent;
+
+      const cleanPhone = appData.settings.phone.replace(/\D/g, "");
+      const msg = `Hello ${appData.settings.siteName}!%0AMujhe slot pre-book karna hai:%0A• Name: ${name}%0A• Date: ${date} (${time})%0A• Monitor: ${monitor}%0A• Game: ${gameName}%0A• Timing: ${duration} Mins%0A• Est. Price: ₹${price}`;
+      window.open(`https://wa.me/${cleanPhone}?text=${msg}`, "_blank");
+    }
+
+    // ==================== LOYALTY POINTS SYSTEM ====================
+    function addLoyaltyPoints(phone, pointsToAdd) {
+      if (!phone) return;
+      const cleanPhone = phone.replace(/\D/g, "");
+      if (cleanPhone.length < 10) return;
+      const msg = `🎉 Namaste! Aapke PlayStationHub Loyalty Account mein ${pointsToAdd} Points credit ho gaye hain. Naye offers ke liye jude rahein!`;
+      window.open(`https://wa.me/91${cleanPhone.slice(-10)}?text=${msg}`, "_blank");
+    }
+
+    // ==================== MONITOR SESSION CONTROL ====================
+    function renderAdminMonitors() {
+      const container = document.getElementById("adminMonitorsGrid");
+      const gameOptions = appData.games.map(g => `<option value="${g.id}">${g.name}</option>`).join("");
+      const durOptions = appData.timeSlots.map(t => `<option value="${t.minutes}" ${t.minutes === 60 ? "selected" : ""}>${t.label}</option>`).join("");
+      const extRate = Number(appData.rateConfig?.extend30Rate ?? 30);
+
+      container.innerHTML = appData.monitors.map((m, idx) => {
+        if (m.status === "busy" && m.session) {
+          const minsLeft = Math.max(0, Math.ceil((m.session.endTime - Date.now()) / 60000));
+          return `
+            <div class="card monitor-card busy">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3>${m.name}</h3>
+                <span class="status-tag status-busy">🔴 LIVE SESSION</span>
+              </div>
+              <p><strong>Player:</strong> ${m.session.customer} (${m.session.customerPhone || ""})</p>
+              <p><strong>Game:</strong> ${m.session.game} (${m.session.players}P)</p>
+              <p><strong>Duration:</strong> ${m.session.duration} Mins • <strong>Base Bill: ₹${m.session.basePrice}</strong></p>
+              <p style="color: var(--warning); font-weight:700; margin:10px 0;">⏳ Time Remaining: ${minsLeft} mins</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                <button class="btn-warning btn-sm" onclick="extendMonitor(${idx}, 30)">+30 Mins (+₹${extRate})</button>
+                <button class="btn-success btn-sm" onclick="openPaymentModal(${idx})">✅ End & Collect Bill</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="card monitor-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3>${m.name}</h3>
+              <span class="status-tag status-free">🟢 FREE</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Customer Name</label>
+                <input type="text" id="cust_${idx}" placeholder="Player ka naam" />
+              </div>
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="phone_${idx}" placeholder="10-digit mobile" />
+              </div>
+              <div class="form-group">
+                <label>Select Game</label>
+                <select id="game_${idx}">${gameOptions}</select>
+              </div>
+              <div class="form-group">
+                <label>Timing</label>
+                <select id="dur_${idx}">${durOptions}</select>
+              </div>
+              <div class="form-group">
+                <label>Players</label>
+                <select id="plr_${idx}">
+                  <option value="1">1 Player</option>
+                  <option value="2">2 Players</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" style="margin-top:16px; width:100%;" onclick="startMonitor(${idx})">▶ Start Slot</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startMonitor(idx) {
+      const customer = document.getElementById(`cust_${idx}`).value.trim() || "Walk-in Gamer";
+      const customerPhone = document.getElementById(`phone_${idx}`).value.trim() || "";
+      const gameId = Number(document.getElementById(`game_${idx}`).value);
+      const duration = Number(document.getElementById(`dur_${idx}`).value);
+      const players = Number(document.getElementById(`plr_${idx}`).value);
+      const game = appData.games.find(g => g.id === gameId) || appData.games[0];
+      if (!game) return;
+
+      const price = calculateSessionPrice(game, duration, players, false);
+
+      appData.monitors[idx].status = "busy";
+      appData.monitors[idx].session = {
+        customer,
+        customerPhone,
+        game: game.name,
+        duration,
+        players,
+        basePrice: price,
+        endTime: Date.now() + duration * 60000
+      };
+      saveData();
+    }
+
+    function extendMonitor(idx, extraMins) {
+      const m = appData.monitors[idx];
+      if (!m.session) return;
+      const extRate = Number(appData.rateConfig?.extend30Rate ?? 30);
+      m.session.duration += extraMins;
+      m.session.endTime += extraMins * 60000;
+      m.session.basePrice += extRate;
+      saveData();
+    }
+
+    // ==================== CANTEEN & PAYMENT MODAL ====================
+    function renderModalSnacks() {
+      const container = document.getElementById("modalSnackList");
+      container.innerHTML = appData.snacks.map(s => {
+        const count = selectedSnacksMap[s.id] || 0;
+        return `
+          <div class="snack-item">
+            <div><strong>${s.name}</strong><br><small style="color:var(--muted)">₹${s.price} each</small></div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button class="btn-danger btn-sm" onclick="adjustSnackCount(${s.id}, -1)">-</button>
+              <span id="snackCount_${s.id}" style="font-weight:700; min-width:20px; text-align:center;">${count}</span>
+              <button class="btn-success btn-sm" onclick="adjustSnackCount(${s.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function adjustSnackCount(snackId, delta) {
+      selectedSnacksMap[snackId] = Math.max(0, (selectedSnacksMap[snackId] || 0) + delta);
+      document.getElementById(`snackCount_${snackId}`).textContent = selectedSnacksMap[snackId];
+      updateModalTotals();
+    }
+
+    function updateModalTotals() {
+      let snackTotal = 0;
+      for (const [sId, count] of Object.entries(selectedSnacksMap)) {
+        const snack = appData.snacks.find(s => s.id === Number(sId));
+        if (snack) snackTotal += snack.price * count;
+      }
+      document.getElementById("modalSnackTotal").textContent = snackTotal;
+      const base = appData.monitors[pendingStopMonitorIdx]?.session?.basePrice || 0;
+      document.getElementById("modalGrandTotal").textContent = base + snackTotal;
+    }
+
+    function openPaymentModal(idx) {
+      const m = appData.monitors[idx];
+      if (!m || !m.session) return;
+      pendingStopMonitorIdx = idx;
+      selectedSnacksMap = {};
+      document.getElementById("paymentModalSummary").textContent =
+        `${m.session.customer} • ${m.session.game} (${m.session.duration} mins, ${m.session.players}P) — Base: ₹${m.session.basePrice}`;
+      renderModalSnacks();
+      updateModalTotals();
+      document.getElementById("paymentModal").classList.remove("hidden");
+    }
+
+    function closePaymentModal() {
+      pendingStopMonitorIdx = null;
+      document.getElementById("paymentModal").classList.add("hidden");
+    }
+
+    function confirmEndSession() {
+      if (pendingStopMonitorIdx === null) return;
+      const m = appData.monitors[pendingStopMonitorIdx];
+      if (!m || !m.session) return;
+
+      const paymentMode = document.getElementById("paymentModeSelect").value;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      const canteenItems = [];
+      let canteenTotal = 0;
+      for (const [sId, count] of Object.entries(selectedSnacksMap)) {
+        if (count > 0) {
+          const snack = appData.snacks.find(s => s.id === Number(sId));
+          if (snack) {
+            canteenItems.push(`${snack.name} x${count}`);
+            canteenTotal += snack.price * count;
+          }
+        }
+      }
+
+      const grandTotal = m.session.basePrice + canteenTotal;
+
+      appData.history.unshift({
+        date: getTodayISO(),
+        time: timeStr,
+        monitor: m.name,
+        customer: m.session.customer,
+        customerPhone: m.session.customerPhone || "",
+        game: m.session.game,
+        players: m.session.players,
+        duration: m.session.duration,
+        amount: grandTotal,
+        baseAmount: m.session.basePrice,
+        canteenAmount: canteenTotal,
+        canteenItems: canteenItems.join(", ") || "None",
+        paymentMode,
+        staff: currentUser ? currentUser.name : "Staff"
+      });
+
+      if (m.session.customerPhone) {
+        addLoyaltyPoints(m.session.customerPhone, 20);
+      }
+
+      m.status = "free";
+      m.session = null;
+      closePaymentModal();
+      saveData();
+    }
+
+    // ==================== STATS & REPORTS ====================
+    function renderTopStats() {
+      const today = getTodayISO();
+      const todayRecords = appData.history.filter(h => h.date === today);
+
+      let totalIncome = 0, cashTotal = 0, upiTotal = 0, totalPlayers = 0;
+      const gameCounts = {};
+
+      todayRecords.forEach(r => {
+        totalIncome += Number(r.amount || 0);
+        if (r.paymentMode === "Cash") cashTotal += Number(r.amount || 0);
+        else upiTotal += Number(r.amount || 0);
+
+        totalPlayers += Number(r.players || 1);
+        gameCounts[r.game] = (gameCounts[r.game] || 0) + 1;
+      });
+
+      let topGame = "—", topCount = 0;
+      for (const [gName, cnt] of Object.entries(gameCounts)) {
+        if (cnt > topCount) { topGame = gName; topCount = cnt; }
+      }
+
+      const pendingCount = appData.preBookings.filter(b => b.status === "Pending").length;
+
+      document.getElementById("statTodayIncome").textContent = totalIncome;
+      document.getElementById("statCashUpiSplit").textContent = `Cash: ₹${cashTotal} • UPI: ₹${upiTotal}`;
+      document.getElementById("statTodayCustomers").textContent = totalPlayers;
+      document.getElementById("statTodaySessions").textContent = `${todayRecords.length} Completed Sessions`;
+      document.getElementById("statTopGame").textContent = topGame;
+      document.getElementById("statTopGameCount").textContent = `${topCount} sessions today`;
+      document.getElementById("statPendingBookings").textContent = pendingCount;
+    }
+
+    function showAllDatesHistory() {
+      document.getElementById("reportDateFilter").value = "";
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const filterDate = document.getElementById("reportDateFilter").value;
+      const records = filterDate ? appData.history.filter(h => h.date === filterDate) : appData.history;
+
+      let income = 0, cash = 0, upi = 0, players = 0;
+      const gameStats = {};
+
+      records.forEach(r => {
+        const amt = Number(r.amount || 0);
+        income += amt;
+        if (r.paymentMode === "Cash") cash += amt;
+        else upi += amt;
+        players += Number(r.players || 1);
+
+        if (!gameStats[r.game]) gameStats[r.game] = { sessions: 0, amount: 0 };
+        gameStats[r.game].sessions += 1;
+        gameStats[r.game].amount += amt;
+      });
+
+      document.getElementById("filteredIncome").textContent = income;
+      document.getElementById("filteredCashUpi").textContent = `Cash: ₹${cash} • UPI: ₹${upi}`;
+      document.getElementById("filteredPlayersCount").textContent = players;
+      document.getElementById("filteredSessionsCount").textContent = `${records.length} Gaming Sessions`;
+
+      const gameEntries = Object.entries(gameStats);
+      document.getElementById("gameBreakdownBox").innerHTML = gameEntries.length
+        ? gameEntries.map(([g, st]) => `<div>🎮 <strong>${g}</strong>: ${st.sessions} bar (₹${st.amount})</div>`).join("")
+        : `<span style="color:var(--muted);">Koi data nahi hai</span>`;
+
+      const tbody = document.getElementById("sessionHistoryBody");
+      tbody.innerHTML = records.length
+        ? records.map(h => `
+            <tr>
+              <td><strong>${h.date || "Today"}</strong><br><small style="color:var(--muted);">${h.time}</small></td>
+              <td><strong>${h.customer}</strong><br><small style="color:var(--muted);">${h.customerPhone || ""}</small></td>
+              <td>${h.monitor}</td>
+              <td style="color:var(--accent); font-weight:600;">${h.game}</td>
+              <td>${h.players}P • ${h.duration}m</td>
+              <td><span style="color:var(--warning);">${h.canteenItems}</span></td>
+              <td><strong>₹${h.amount}</strong><br><small style="color:var(--muted)">Base: ₹${h.baseAmount} | Canteen: ₹${h.canteenAmount}</small> <span class="status-tag status-free">${h.paymentMode}</span></td>
+              <td>${h.staff}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="8" style="color:var(--muted);">Selected date par abhi tak koi session record nahi hai.</td></tr>`;
+    }
+
+    function sendDailyShiftReportWhatsApp() {
+      const today = getTodayISO();
+      const records = appData.history.filter(h => h.date === today);
+      let income = 0, cash = 0, upi = 0, canteen = 0;
+      records.forEach(r => {
+        income += Number(r.amount || 0);
+        if (r.paymentMode === "Cash") cash += Number(r.amount || 0);
+        else upi += Number(r.amount || 0);
+        canteen += Number(r.canteenAmount || 0);
+      });
+
+      const cleanPhone = appData.settings.phone.replace(/\D/g, "");
+      const msg = `📊 *DAILY SHIFT REPORT (${today})*%0A• *Total Income:* ₹${income}%0A• *Cash Collection:* ₹${cash}%0A• *UPI Collection:* ₹${upi}%0A• *Canteen (Snacks):* ₹${canteen}%0A• *Total Sessions:* ${records.length}%0A%0A_Sent from PlayStationHub Master System (2026)._`;
+      window.open(`https://wa.me/${cleanPhone}?text=${msg}`, "_blank");
+    }
+
+    // ==================== MANAGEMENT ENTITIES ====================
+    function renderPreBookingsTable() {
+      const tbody = document.getElementById("preBookingsTableBody");
+      tbody.innerHTML = appData.preBookings.length
+        ? appData.preBookings.map((b, i) => `
+            <tr>
+              <td><strong>${b.date}</strong><br><small>${b.time}</small></td>
+              <td>${b.name}<br><small>${b.phone}</small></td>
+              <td>${b.monitor}</td>
+              <td>${b.gameName} (${b.duration}m, ${b.players}P)</td>
+              <td>₹${b.price}</td>
+              <td><span class="status-tag ${b.status === 'Confirmed' ? 'status-free' : 'status-busy'}">${b.status}</span></td>
+              <td>
+                <button class="btn-success btn-sm" onclick="confirmPreBooking(${i})">Confirm</button>
+                <button class="btn-danger btn-sm" onclick="deletePreBooking(${i})">Delete</button>
+              </td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">Koi pre-booking nahi hai.</td></tr>`;
+    }
+
+    function confirmPreBooking(i) {
+      appData.preBookings[i].status = "Confirmed";
+      saveData();
+    }
+
+    function deletePreBooking(i) {
+      appData.preBookings.splice(i, 1);
+      saveData();
+    }
+
+    function addNewGame(e) {
+      e.preventDefault();
+      appData.games.push({
+        id: Date.now(),
+        name: document.getElementById("newGameName").value.trim(),
+        half1P: Number(document.getElementById("newGameHalf1P").value),
+        hour1P: Number(document.getElementById("newGameHour1P").value),
+        hour2P: Number(document.getElementById("newGameHour2P").value),
+        prePrice: Number(document.getElementById("newGamePrePrice").value)
+      });
+      e.target.reset();
+      saveData();
+    }
+
+    function renderAdminGamesTable() {
+      const tbody = document.getElementById("adminGamesTableBody");
+      tbody.innerHTML = appData.games.map((g, i) => `
+        <tr>
+          <td><strong>${g.name}</strong></td>
+          <td><input type="number" value="${g.half1P}" min="0" style="width:75px;" onchange="updateGamePrice(${i}, 'half1P', this.value)" /></td>
+          <td><input type="number" value="${g.hour1P}" min="0" style="width:75px;" onchange="updateGamePrice(${i}, 'hour1P', this.value)" /></td>
+          <td><input type="number" value="${g.hour2P}" min="0" style="width:75px;" onchange="updateGamePrice(${i}, 'hour2P', this.value)" /></td>
+          <td><input type="number" value="${g.prePrice}" min="0" style="width:75px;" onchange="updateGamePrice(${i}, 'prePrice', this.value)" /></td>
+          <td><button class="btn-danger btn-sm" onclick="deleteGame(${i})">Remove</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function updateGamePrice(idx, field, val) {
+      appData.games[idx][field] = Math.max(0, Number(val));
+      saveData();
+    }
+
+    function deleteGame(idx) {
+      if (appData.games.length <= 1) {
+        alert("Kam se kam 1 game hona zaroori hai.");
+        return;
+      }
+      appData.games.splice(idx, 1);
+      saveData();
+    }
+
+    function renderTimeSlotsManager() {
+      const list = document.getElementById("timeSlotsList");
+      list.innerHTML = appData.timeSlots.map((slot, i) => `
+        <div class="card" style="padding:10px 14px; display:flex; align-items:center; gap:10px; background:var(--card-2);">
+          <span><strong>${slot.label}</strong> (${slot.minutes}m)</span>
+          ${appData.timeSlots.length > 1 ? `<button class="btn-danger btn-sm" onclick="removeTimeSlot(${i})">✕</button>` : ""}
+        </div>
+      `).join("");
+
+      document.getElementById("extraPlayerHalfRate").value = appData.rateConfig?.extraPlayerHalfRate ?? 25;
+      document.getElementById("extend30Rate").value = appData.rateConfig?.extend30Rate ?? 30;
+    }
+
+    function addTimeSlot() {
+      const label = document.getElementById("newSlotLabel").value.trim();
+      const minutes = Number(document.getElementById("newSlotMins").value);
+      if (!label || !minutes || minutes < 5) return;
+      appData.timeSlots.push({ id: Date.now(), label, minutes });
+      document.getElementById("newSlotLabel").value = "";
+      document.getElementById("newSlotMins").value = "";
+      saveData();
+    }
+
+    function removeTimeSlot(i) {
+      appData.timeSlots.splice(i, 1);
+      saveData();
+    }
+
+    function updateRateConfig() {
+      if (!appData.rateConfig) appData.rateConfig = {};
+      appData.rateConfig.extraPlayerHalfRate = Math.max(0, Number(document.getElementById("extraPlayerHalfRate").value || 0));
+      appData.rateConfig.extend30Rate = Math.max(0, Number(document.getElementById("extend30Rate").value || 0));
+      saveData();
+    }
+
+    function addSnackItem(e) {
+      e.preventDefault();
+      appData.snacks.push({
+        id: Date.now(),
+        name: document.getElementById("snackName").value.trim(),
+        price: Number(document.getElementById("snackPrice").value)
+      });
+      e.target.reset();
+      saveData();
+    }
+
+    function renderSnacksManager() {
+      const container = document.getElementById("snacksContainer");
+      container.innerHTML = appData.snacks.map((s, i) => `
+        <div class="snack-item">
+          <div><strong>${s.name}</strong> • <span style="color:var(--accent);">₹${s.price}</span></div>
+          <button class="btn-danger btn-sm" onclick="deleteSnack(${i})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteSnack(i) {
+      appData.snacks.splice(i, 1);
+      saveData();
+    }
+
+    function addEmployee(e) {
+      e.preventDefault();
+      appData.employees.push({
+        id: Date.now(),
+        name: document.getElementById("empName").value.trim(),
+        role: document.getElementById("empRole").value.trim(),
+        pin: document.getElementById("empPin").value.trim()
+      });
+      e.target.reset();
+      saveData();
+    }
+
+    function renderEmployeesTable() {
+      const tbody = document.getElementById("employeesTableBody");
+      tbody.innerHTML = appData.employees.map((emp, i) => `
+        <tr>
+          <td>${emp.name}</td>
+          <td>${emp.role}</td>
+          <td><strong>${emp.pin}</strong></td>
+          <td><button class="btn-danger btn-sm" onclick="removeEmployee(${i})">Remove</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function removeEmployee(i) {
+      appData.employees.splice(i, 1);
+      saveData();
+    }
+
+    function renderSettings() {
+      document.getElementById("setSiteName").value = appData.settings.siteName;
+      document.getElementById("setPhone").value = appData.settings.phone;
+      document.getElementById("setAddress").value = appData.settings.address;
+      document.getElementById("setOwnerPin").value = appData.settings.ownerPin;
+
+      document.getElementById("settingsMonitorList").innerHTML = appData.monitors.map((m, i) => `
+        <div class="card" style="padding:12px 16px; display:flex; align-items:center; gap:12px; background:var(--card-2);">
+          <span>${m.name}</span>
+          ${appData.monitors.length > 1 ? `<button class="btn-danger btn-sm" onclick="removeMonitor(${i})">✕</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function saveShopSettings(e) {
+      e.preventDefault();
+      appData.settings.siteName = document.getElementById("setSiteName").value.trim();
+      appData.settings.phone = document.getElementById("setPhone").value.trim();
+      appData.settings.address = document.getElementById("setAddress").value.trim();
+      appData.settings.ownerPin = document.getElementById("setOwnerPin").value.trim();
+      saveData();
+      alert("✅ Master Settings Updated!");
+    }
+
+    function addMonitor() {
+      const name = document.getElementById("newMonitorName").value.trim();
+      if (!name) return;
+      appData.monitors.push({ id: "M" + (appData.monitors.length + 1), name, status: "free", session: null });
+      document.getElementById("newMonitorName").value = "";
+      saveData();
+    }
+
+    function removeMonitor(i) {
+      appData.monitors.splice(i, 1);
+      saveData();
+    }
+
+    // ==================== AUTH & UI ROUTING ====================
+    function openLoginModal() {
+      if (currentUser) {
+        showAdminView();
+        return;
+      }
+      document.getElementById("loginPinInput").value = "";
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.add("hidden");
+    }
+
+    function verifyLogin() {
+      const pin = document.getElementById("loginPinInput").value.trim();
+      if (pin === appData.settings.ownerPin) {
+        currentUser = { name: "Owner", role: "owner" };
+      } else {
+        const staff = appData.employees.find(e => e.pin === pin);
+        if (staff) {
+          currentUser = { name: staff.name, role: "staff" };
+        } else {
+          alert("❌ Galat PIN! Dobara try karein.");
+          return;
+        }
+      }
+      closeLoginModal();
+      updateAuthUI();
+      showAdminView();
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById("loggedUserBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const toggleBtn = document.getElementById("toggleViewBtn");
+      const ownerTabs = document.querySelectorAll(".owner-only");
+
+      if (currentUser) {
+        badge.textContent = `Logged in: ${currentUser.name} (${currentUser.role.toUpperCase()})`;
+        badge.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        toggleBtn.textContent = "Dashboard";
+        ownerTabs.forEach(el => el.classList.toggle("hidden", currentUser.role !== "owner"));
+      } else {
+        badge.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        toggleBtn.textContent = "Staff / Owner Login";
+        ownerTabs.forEach(el => el.classList.remove("hidden"));
+      }
+    }
+
+    function logoutStaff() {
+      currentUser = null;
+      updateAuthUI();
+      showPublicView();
+    }
+
+    function showAdminView() {
+      document.getElementById("publicView").classList.add("hidden");
+      document.getElementById("adminView").classList.remove("hidden");
+    }
+
+    function showPublicView() {
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("publicView").classList.remove("hidden");
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.remove("hidden");
+      btn.classList.add("active");
+    }
+
+    // Initialization
+    document.getElementById("pbDate").value = getTodayISO();
+    document.getElementById("reportDateFilter").value = getTodayISO();
+
+    setInterval(() => {
+      renderPublicMonitors();
+      if (!document.getElementById("adminView").classList.contains("hidden")) {
+        renderAdminMonitors();
+      }
+    }, 30000);
+
+    renderAll();
+  </script>
+</body>
+</html>
